@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+/* "Sistemin karanlık modda olup olmadığına bakma.
+   Sadece HTML etiketinde .dark sınıfı var mı ona bak." 
+*/
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+/* AYDINLIK MOD (Varsayılan) */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  /* Siyah Yazı */
+  --card: #ffffff;
+  --border: #e5e7eb;
+}
+
+/* KARANLIK MOD (Sadece .dark sınıfı varsa devreye girer) */
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  /* Beyaz Yazı */
+  --card: #1c1c1c;
+  --border: #1e293b;
+}
+
+/* Temel Ayarlar */
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+* {
+  border-color: var(--border);
+}
